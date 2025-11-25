@@ -1,12 +1,12 @@
 public class Carrera {
     private String nombre;
-    private Estudiante[] estudiantes;
+    private NodoEstudiante cabezaEstudiantes;
     private int cantidadEstudiantes;
 
     // Constructor con parámetros
     public Carrera(String nombre) {
         this.nombre = nombre;
-        this.estudiantes = new Estudiante[10];
+        this.cabezaEstudiantes = null;
         this.cantidadEstudiantes = 0;
     }
 
@@ -21,34 +21,30 @@ public class Carrera {
 
     public void agregarEstudiante(Estudiante estudiante) 
     {
-        if (cantidadEstudiantes < estudiantes.length) 
-        {
-            estudiantes[cantidadEstudiantes] = estudiante;
-            cantidadEstudiantes++;
-        } else 
-        {
-            System.out.println("No se pueden agregar más estudiantes, capacidad máxima alcanzada.");
-        }
+        NodoEstudiante nuevoNodo = new NodoEstudiante(estudiante);//crear el nodo
+        nuevoNodo.setSiguiente(this.cabezaEstudiantes);// lo engancha al que era la cabeza
+        nuevoNodo = this.cabezaEstudiantes; // pasa a ser la cabeza
+        this.cantidadEstudiantes++;
     }
     public void listarEstudiantes() 
     {
-        for (int i = 0; i < cantidadEstudiantes; i++) 
+        NodoEstudiante actual = this.cabezaEstudiantes;
+        while(actual != null)
         {
-            Estudiante e = estudiantes[i];
-            System.out.println("Nombre: " + e.getNombre() + " " + e.getApellido() + ", Promedio: " + e.getPromedio());
-        }
+            System.out.println("---Estudiantes---");
+            System.out.println(actual.getDato().getNombre());
+        } 
     }
     public void buscarEstudiante(String nombreBuscado) 
     {
-        for (int i = 0; i < cantidadEstudiantes; i++) 
+        NodoEstudiante actual = this.cabezaEstudiantes;
+        while(actual != null)
         {
-            if (estudiantes[i].getNombre().equalsIgnoreCase(nombreBuscado)) 
+            if(actual.getDato().getNombre() == nombreBuscado)
             {
-                System.out.println("Estudiante encontrado: " + estudiantes[i].getNombre() + " " + estudiantes[i].getApellido() + ", Promedio: " + estudiantes[i].getPromedio());
-                return;
+                System.out.println("Estudiante encontrado: "+ actual.getDato());
             }
         }
-        System.out.println("Estudiante no encontrado.");
     }   
 
     public String toString() 

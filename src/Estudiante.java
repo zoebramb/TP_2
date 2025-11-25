@@ -2,7 +2,8 @@ public class Estudiante extends Persona implements MiembroUniversidad
 {
     private String carrera;
     private float promedio;
-    private Materia[] materias;
+    //private Materia[] materias; ya no es mas array
+    private NodoMateria cabezaMateria;
     private int cantidadMaterias;
 
     public Estudiante(String nombre,String apellido,int edad,String carrera,float promedio, String documento)
@@ -10,7 +11,7 @@ public class Estudiante extends Persona implements MiembroUniversidad
         super(nombre, apellido, edad, documento);
         this.carrera = carrera;
         this.promedio = promedio;
-        this.materias= new Materia[10]; //inicializado asi se evita el null pointer
+        this.cabezaMateria = null; 
         this.cantidadMaterias = 0; 
     }
     //getter y setter de carrera
@@ -39,60 +40,33 @@ public class Estudiante extends Persona implements MiembroUniversidad
             System.out.println("El promedio debe estar entre 0 y 10");
         }
     }
-    public Materia[] getMaterias()
+    public NodoMateria getCabezaMateria()
     {
-        return materias;
+        return cabezaMateria;
     }
-    public void setMaterias(Materia[] materias)
+    public void setCabezaMateria(NodoMateria cabezaMateria)
     {
-        this.materias = materias;
-        if (materias != null) 
-        {
-            this.cantidadMaterias = materias.length; //por si cargan un estudiante con mas d una materia
-        }
-        else this.cantidadMaterias = 0;
+        this.cabezaMateria = cabezaMateria;
     }
 
     //método para agregar materias
     public void agregarMateria(Materia materia)
     {
-        if(cantidadMaterias < materias.length)
-        {
-            materias[cantidadMaterias] = materia;
-            cantidadMaterias++;
-        }
-        else
-        {
-            System.out.println("No se pueden agregar más materias");
-        }
-    }
-
-    //método para calcular el promedio de las materias
-    public float calcularPromedioMaterias()
-    {
-        if(cantidadMaterias == 0)
-        {
-            return 0;
-        }
-        float suma = 0;
-        for(int i = 0; i < cantidadMaterias; i++)
-        {
-            suma += materias[i].getCalificacion();
-        }
-        return suma / cantidadMaterias;
+        NodoMateria nuevoNodo = new NodoMateria(materia);//crear el nodo}
+        nuevoNodo.setSiguiente(this.cabezaMateria);//enganchar el nodo
+        this.cabezaMateria = nuevoNodo;
+        this.cantidadMaterias++;
     }
 
     //Metodo para mostrar las materias
     public void mostrarMaterias()
     {
-        if(cantidadMaterias == 0)
+        NodoMateria actual = this.cabezaMateria;
+        while (actual != null) 
         {
-            System.out.println("No hay materias inscritas");
-            return;
-        }
-        for(int i = 0; i < cantidadMaterias; i++)
-        {
-            System.out.println("Materia: " + materias[i].getNombre() + " - Calificación: " + materias[i].getCalificacion());
+            System.out.println("--- Materias ---");    
+            System.out.println(actual.getDato().getNombre());
+            actual = actual.getSiguiente();
         }
     }
     public String toString()
@@ -113,22 +87,22 @@ public class Estudiante extends Persona implements MiembroUniversidad
 
     //Implementacion de funciones recursivas vs iterativas
 
-    public double calcularPromedioRecursivo(Materia[] materias, int indice)
+    public double calcularPromedioRecursivo(NodoMateria actual)
     {
-        //caso base, cuando llegue al ultimo indice termina
-        if (indice == this.cantidadMaterias)
+        //caso base, cuando llegue al ultimo termina
+        if (actual == null)
         {
             return 0;//hace la vuelta
         }
 
         //paso recursivo 
-        //llama a cada indice 
-        double paso = calcularPromedioRecursivo(materias, indice + 1);
+        //llama al siguiente nodo
+        double paso = calcularPromedioRecursivo(actual.getSiguiente());
 
         //va sumando
-        double suma = materias[indice].getCalificacion() + paso;
+        double suma = actual.getDato().getCalificacion() + paso;
 
-        if (indice == 0)// cuando ya esta en el primer indice de vuelta, devuelve el promedio
+        if (actual == this.cabezaMateria)// cuando ya esta en el primer nodo de vuelta, devuelve el promedio
         {
             return suma/ this.cantidadMaterias;
         }
@@ -138,13 +112,14 @@ public class Estudiante extends Persona implements MiembroUniversidad
 
     public double calcularPromedioIterativo()
     {
-        if(this.cantidadMaterias == 0 || materias == null) return 0; // para evitar un dividir por 0
+        if(this.cantidadMaterias == 0 || cabezaMateria == null) return 0; // para evitar un dividir por 0
 
         double suma = 0;
-
-        for(int i=0;i<this.cantidadMaterias;i++)
+        NodoMateria actual = this.cabezaMateria; //empezamor en la cabeza
+        while (actual != null) 
         {
-            suma = suma + materias[i].getCalificacion();
+            suma += actual.getDato().getCalificacion();
+            actual = actual.getSiguiente();// llamar al siguiente!!!    
         }
 
         double promedio = suma/this.cantidadMaterias;

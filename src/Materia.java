@@ -6,9 +6,6 @@ public class Materia
     private float calificacion;
     private Profesor profesor;
  
-    //crear constructor vacio
-    public Materia(){};
-
     //constructor con parámetros
     public Materia(String nombre, int codigo, int creditos, float calificacion, Profesor profesor)
     {

@@ -2,13 +2,14 @@ public class Profesor extends Persona implements MiembroUniversidad
 {
     private String especialidad;
     private int añosExperiencia;
-    private Materia[] materiasAsignadas;
+    private NodoMateriaAsignada cabezaMateriaAsignada;
 
-    public Profesor(String nombre, String apellido, int edad, String documento, String especialidad, int añosExperiencia) {
+    public Profesor(String nombre, String apellido, int edad, String documento, String especialidad, int añosExperiencia) 
+    {
         super(nombre, apellido, edad, documento);
         this.especialidad = especialidad;
         this.añosExperiencia = añosExperiencia;
-        this.materiasAsignadas = new Materia[5]; // Capacidad para 5 materias   
+        this.cabezaMateriaAsignada = null;
     }
     // Getters y Setters
     public String getEspecialidad() 
@@ -27,26 +28,21 @@ public class Profesor extends Persona implements MiembroUniversidad
     {
         this.añosExperiencia = añosExperiencia;
     }
-    public Materia[] getMateriasAsignadas() 
+    public NodoMateriaAsignada getCabezaMateriaAsignada() 
     {
-        return materiasAsignadas;
+        return cabezaMateriaAsignada;
     }
-    public void setMateriasAsignadas(Materia[] materiasAsignadas) 
+    public void setCabezaMateriaAsignada(NodoMateriaAsignada cabezaMateriaAsignada) 
     {
-        this.materiasAsignadas = materiasAsignadas;
+        this.cabezaMateriaAsignada = cabezaMateriaAsignada;
     }
     
     //Método para asignar materias
     public void asignarMateria(Materia materia) 
     {
-        for (int i = 0; i < materiasAsignadas.length; i++) 
-        {
-            if(materiasAsignadas[i] == null)
-            {
-                materiasAsignadas[i] = materia;
-                return;  
-            }   
-        }
+        NodoMateriaAsignada nuevoNodo = new NodoMateriaAsignada(materia);
+        nuevoNodo.setSiguiente(this.cabezaMateriaAsignada);
+        this.cabezaMateriaAsignada = nuevoNodo;
     }
 
     public String toString()
